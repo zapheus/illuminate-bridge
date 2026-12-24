@@ -3,15 +3,14 @@
 namespace Zapheus\Bridge\Illuminate;
 
 use Illuminate\Contracts\View\Factory;
-use Zapheus\Renderer\RendererInterface;
+use Zapheus\Contract\Renderer\Renderer;
 
 /**
- * Illuminate View (Blade) Renderer
+ * @package Zapheus
  *
- * @package Staticka
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BladeRenderer implements RendererInterface
+class BladeRenderer implements Renderer
 {
     /**
      * @var \Illuminate\Contracts\View\Factory
@@ -31,8 +30,9 @@ class BladeRenderer implements RendererInterface
     /**
      * Renders a template.
      *
-     * @param  string $template
-     * @param  array  $data
+     * @param string               $template
+     * @param array<string, mixed> $data
+     *
      * @return string
      */
     public function render($template, array $data = array())

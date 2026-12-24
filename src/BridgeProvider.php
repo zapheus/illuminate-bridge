@@ -4,16 +4,15 @@ namespace Zapheus\Bridge\Illuminate;
 
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container as IlluminateContainer;
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
 
 /**
- * Illuminate Bridge Provider
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BridgeProvider implements ProviderInterface
+class BridgeProvider implements Provider
 {
     const CONTAINER = 'Illuminate\Container\Container';
 
@@ -22,29 +21,30 @@ class BridgeProvider implements ProviderInterface
     /**
      * @var string[]
      */
-    protected $providers;
+    protected $items;
 
     /**
      * Initializes the provider instance.
      *
-     * @param string[] $providers
+     * @param string[] $items
      */
-    public function __construct(array $providers)
+    public function __construct(array $items)
     {
-        $this->providers = $providers;
+        $this->items = $items;
     }
 
     /**
      * Registers the bindings in the container.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
-     * @return \Zapheus\Container\ContainerInterface
+     * @param \Zapheus\Contract\Container\Writable $container
+     *
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
         $illuminate = $this->container($container);
 
-        foreach ($this->providers as $item)
+        foreach ($this->items as $item)
         {
             $provider = new $item($illuminate);
 
@@ -63,10 +63,11 @@ class BridgeProvider implements ProviderInterface
     /**
      * Returns a \Illuminate\Container\Container instance.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Contract\Container\Writable $container
+     *
      * @return \Illuminate\Container\Container
      */
-    protected function container(WritableInterface $container)
+    protected function container(Writable $container)
     {
         $laravel = new IlluminateContainer;
 
