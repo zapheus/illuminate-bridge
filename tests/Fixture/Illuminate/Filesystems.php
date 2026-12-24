@@ -1,6 +1,7 @@
 <?php
 
 return array(
+
     /*
     |--------------------------------------------------------------------------
     | Default Filesystem Disk
@@ -41,16 +42,23 @@ return array(
     */
 
     'disks' => array(
+
         'local' => array(
+
             'driver' => 'local',
             'root' => __DIR__ . '/../Storage',
+
         ),
+
         's3' => array(
+
             'driver' => 's3',
             'key' => getenv('AWS_ACCESS_KEY_ID'),
             'secret' => getenv('AWS_SECRET_ACCESS_KEY'),
             'region' => getenv('AWS_DEFAULT_REGION'),
             'bucket' => getenv('AWS_BUCKET'),
+
         ),
     ),
+
 );

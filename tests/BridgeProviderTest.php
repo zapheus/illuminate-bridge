@@ -3,16 +3,17 @@
 namespace Zapheus\Bridge\Illuminate;
 
 use Zapheus\Container\Container;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 
 /**
- * Bridge Provider Test
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BridgeProviderTest extends \PHPUnit_Framework_TestCase
+class BridgeProviderTest extends Testcase
 {
+    const FOOD_CONTROLLER = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController';
+
     const FOOD_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\FoodServiceProvider';
 
     const TEST_CONTROLLER = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\TestController';
@@ -20,50 +21,80 @@ class BridgeProviderTest extends \PHPUnit_Framework_TestCase
     const TEST_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\TestServiceProvider';
 
     /**
-     * @var \Zapheus\Container\WritableInterface
+     * @var \Zapheus\Contract\Container\Writable
      */
-    protected $container;
+    protected $app;
 
     /**
-     * @var \Zapheus\Provider\ProviderInterface
+     * @var \Zapheus\Contract\Provider\Provider
      */
-    protected $provider;
+    protected $self;
 
     /**
-     * Sets up the provider instance.
-     *
      * @return void
      */
-    public function setUp()
+    public function test_passed_if_controller_is_resolved()
     {
-        $this->container = new Container;
+        $app = $this->self->register($this->app);
 
-        $interface = (string) BridgeProvider::CONFIG;
+        $app = $app->get(BridgeProvider::CONTAINER);
 
-        $config = new Configuration;
+        $expect = self::TEST_CONTROLLER;
 
-        $this->container->set($interface, $config);
+        $actual = $app->make('test');
+
+        $this->assertInstanceOf($expect, $actual);
     }
 
     /**
-     * Tests ProviderInterface::register.
-     *
      * @return void
      */
-    public function testRegisterMethod()
+    public function test_passed_if_food_controller_is_resolved()
     {
-        $providers = array(self::FOOD_PROVIDER, self::TEST_PROVIDER);
+        $app = $this->self->register($this->app);
 
-        $provider = new BridgeProvider((array) $providers);
+        $app = $app->get(BridgeProvider::CONTAINER);
 
-        $container = $provider->register($this->container);
+        $expect = self::FOOD_CONTROLLER;
 
-        $container = $container->get(BridgeProvider::CONTAINER);
+        $actual = $app->make('food');
 
-        $expected = (string) self::TEST_CONTROLLER;
+        $this->assertInstanceOf($expect, $actual);
+    }
 
-        $result = $container->make((string) 'test');
+    /**
+     * @return void
+     */
+    public function test_failed_if_config_is_missing()
+    {
+        $exception = 'Zapheus\Container\NotFoundException';
 
-        $this->assertInstanceOf($expected, $result);
+        $this->doExpectException($exception);
+
+        $config = 'Zapheus\Contract\Provider\Config';
+
+        $text = 'Alias (' . $config . ') is not defined';
+
+        $this->doExpectExceptionMessage($text);
+
+        $app = new Container;
+
+        $this->self->register($app);
+    }
+
+    /**
+     * @return void
+     */
+    protected function doSetUp()
+    {
+        $this->app = new Container;
+
+        $config = new Config;
+
+        $this->app->set(BridgeProvider::CONFIG, $config);
+
+        $items = array(self::FOOD_PROVIDER, self::TEST_PROVIDER);
+
+        $this->self = new BridgeProvider($items);
     }
 }

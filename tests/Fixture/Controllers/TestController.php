@@ -3,22 +3,21 @@
 namespace Zapheus\Bridge\Illuminate\Fixture\Controllers;
 
 /**
- * Test Controller
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class TestController
 {
     /**
-     * @var \Zapheus\Fixture\Http\Controllers\FoodController $food
+     * @var \Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController
      */
     protected $food;
 
     /**
      * Initializes the controller instance.
      *
-     * @param \Zapheus\Fixture\Http\Controllers\FoodController $food
+     * @param \Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController $food
      */
     public function __construct(FoodController $food)
     {

@@ -5,10 +5,9 @@ namespace Zapheus\Bridge\Illuminate\Fixture\Providers;
 use Illuminate\Support\ServiceProvider;
 
 /**
- * Food Service Provider
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class FoodServiceProvider extends ServiceProvider
 {

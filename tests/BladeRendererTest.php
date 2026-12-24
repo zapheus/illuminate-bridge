@@ -3,87 +3,82 @@
 namespace Zapheus\Bridge\Illuminate;
 
 use Zapheus\Container\Container;
-use Zapheus\Provider\Configuration;
+use Zapheus\Provider\Config;
 
 /**
- * Blade Renderer Test
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BladeRendererTest extends \PHPUnit_Framework_TestCase
+class BladeRendererTest extends Testcase
 {
     /**
-     * @var \Zapheus\Renderer\RendererInterface
+     * @var \Zapheus\Contract\Renderer\Renderer
      */
-    protected $renderer;
+    protected $self;
 
     /**
-     * Sets up the provider instance.
-     *
      * @return void
      */
-    public function setUp()
-    {
-        $message = (string) 'Illuminate View not yet installed';
-
-        $instances = array(BridgeProvider::CONFIG => $this->config());
-
-        $container = new Container((array) $instances);
-
-        $providers = array('Illuminate\Events\EventServiceProvider');
-
-        $providers[] = 'Illuminate\Filesystem\FilesystemServiceProvider';
-
-        $providers[] = 'Illuminate\View\ViewServiceProvider';
-
-        if (! class_exists(end($providers)))
-        {
-            $this->markTestSkipped($message);
-        }
-
-        $provider = new BridgeProvider((array) $providers);
-
-        $container = $provider->register($container);
-
-        $container = $container->get(BridgeProvider::CONTAINER);
-
-        $this->renderer = new BladeRenderer($container->make('view'));
-    }
-
-    /**
-     * Tests RendererInterface::render.
-     *
-     * @return void
-     */
-    public function testRenderMethod()
+    public function test_passed_if_template_is_rendered()
     {
         $data = array('name' => 'Maximus Decimus Meridius');
 
-        $expected = 'Hello world, Maximus Decimus Meridius';
+        $expect = 'Hello world, Maximus Decimus Meridius';
 
-        $result = $this->renderer->render('Sample', $data);
+        $actual = $this->self->render('Sample', $data);
 
-        $this->assertEquals($expected, $result);
+        $this->assertEquals($expect, $actual);
     }
 
     /**
-     * Returns a ConfigurationInterface instance.
+     * Returns a Config instance.
      *
-     * @return \Zapheus\Provider\ConfigurationInterface
+     * @return \Zapheus\Contract\Provider\Config
      */
     protected function config()
     {
-        $path = (string) __DIR__ . '/Fixture/Illuminate';
+        $path = __DIR__ . '/Fixture/Illuminate';
 
-        $config = new Configuration;
+        $config = new Config;
 
         $filesystems = require $path . '/Filesystems.php';
 
-        $view = require (string) $path . '/View.php';
+        $view = require $path . '/View.php';
 
         $config->set('illuminate.filesystems', $filesystems);
 
         return $config->set('illuminate.view', $view);
+    }
+
+    /**
+     * @return void
+     */
+    protected function doSetUp()
+    {
+        $message = 'Illuminate View not yet installed';
+
+        $items = array(BridgeProvider::CONFIG => $this->config());
+
+        $app = new Container($items);
+
+        $items = array('Illuminate\Events\EventServiceProvider');
+
+        $items[] = 'Illuminate\Filesystem\FilesystemServiceProvider';
+
+        $items[] = 'Illuminate\View\ViewServiceProvider';
+
+        if (! class_exists(end($items)))
+        {
+            $this->markTestSkipped($message);
+        }
+
+        $provider = new BridgeProvider($items);
+
+        $app = $provider->register($app);
+
+        $app = $app->get(BridgeProvider::CONTAINER);
+
+        $this->self = new BladeRenderer($app->make('view'));
     }
 }
