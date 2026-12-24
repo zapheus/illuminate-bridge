@@ -46,6 +46,7 @@ class BridgeProvider implements Provider
 
         foreach ($this->items as $item)
         {
+            /** @var \Illuminate\Support\ServiceProvider */
             $provider = new $item($illuminate);
 
             $exists = method_exists($provider, 'boot');
@@ -73,8 +74,10 @@ class BridgeProvider implements Provider
 
         if (interface_exists(self::LOADER) === false)
         {
+            /** @var \Zapheus\Contract\Provider\Config */
             $config = $container->get(self::CONFIG);
 
+            /** @var array<string, mixed> */
             $items = $config->get('illuminate', array());
 
             $laravel['config'] = new Repository($items);

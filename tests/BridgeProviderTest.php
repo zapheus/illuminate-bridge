@@ -39,6 +39,7 @@ class BridgeProviderTest extends Testcase
     {
         $app = $this->self->register($this->app);
 
+        /** @var \Illuminate\Container\Container */
         $app = $app->get(BridgeProvider::CONTAINER);
 
         $expect = self::TEST_CONTROLLER;
@@ -55,6 +56,7 @@ class BridgeProviderTest extends Testcase
     {
         $app = $this->self->register($this->app);
 
+        /** @var \Illuminate\Container\Container */
         $app = $app->get(BridgeProvider::CONTAINER);
 
         $expect = self::FOOD_CONTROLLER;

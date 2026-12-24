@@ -77,8 +77,12 @@ class BladeRendererTest extends Testcase
 
         $app = $provider->register($app);
 
+        /** @var \Illuminate\Container\Container */
         $app = $app->get(BridgeProvider::CONTAINER);
 
-        $this->self = new BladeRenderer($app->make('view'));
+        /** @var \Illuminate\Contracts\View\Factory */
+        $view = $app->make('view');
+
+        $this->self = new BladeRenderer($view);
     }
 }
