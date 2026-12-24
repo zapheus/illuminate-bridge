@@ -12,6 +12,8 @@ use Zapheus\Provider\Config;
  */
 class BridgeProviderTest extends Testcase
 {
+    const ERROR_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\ErrorServiceProvider';
+
     const FOOD_CONTROLLER = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController';
 
     const FOOD_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\FoodServiceProvider';
@@ -65,21 +67,17 @@ class BridgeProviderTest extends Testcase
     /**
      * @return void
      */
-    public function test_failed_if_config_is_missing()
+    public function test_failed_if_provider_throws()
     {
-        $exception = 'Zapheus\Container\NotFoundException';
+        $exception = 'RuntimeException';
 
         $this->doExpectException($exception);
 
-        $config = 'Zapheus\Contract\Provider\Config';
+        $items = array(self::ERROR_PROVIDER);
 
-        $text = 'Alias (' . $config . ') is not defined';
+        $self = new BridgeProvider($items);
 
-        $this->doExpectExceptionMessage($text);
-
-        $app = new Container;
-
-        $this->self->register($app);
+        $self->register($this->app);
     }
 
     /**
