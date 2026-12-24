@@ -6,7 +6,7 @@
 [![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
 
-Converts [Laravel Service Providers](https://laravel.com/docs/5.5/providers) to [Zapheus](https://github.com/zapheus/zapheus) providers.
+Converts [Laravel Service Providers](https://laravel.com/docs/providers) to [Zapheus](https://roug.in/zapheus) providers.
 
 ## Installation
 
@@ -23,14 +23,41 @@ use Acme\Providers\AuthServiceProvider;
 use Acme\Providers\RoleServiceProvider;
 use Zapheus\Bridge\Illuminate\BridgeProvider;
 use Zapheus\Container\Container;
+use Zapheus\Provider\Config;
 
-$providers = array(AuthServiceProvider::class, RoleServiceProvider::class);
+// Add the service providers to the bridge ---
+$items = array(AuthServiceProvider::class);
 
-$provider = new BridgeProvider((array) $providers);
+$items[] = RoleServiceProvider::class;
 
-$container = $provider->register(new Container);
+$provider = new BridgeProvider($items);
+// -------------------------------------------
 
-$illuminate = $container->get(BridgeProvider::CONTAINER);
+// Initialize the config and container ----
+$config = new Config;
+
+$app = new Container;
+
+$app->set(BridgeProvider::CONFIG, $config);
+
+$app = $provider->register($app);
+// ----------------------------------------
+
+$illuminate = $app->get(BridgeProvider::CONTAINER);
+```
+
+The `Config` instance stores any `illuminate` settings that `BridgeProvider` copies into an `Illuminate\Config\Repository` bound as `config` in the container:
+
+``` php
+// ...
+
+$name = 'illuminate.app.name';
+
+$config = new Config;
+
+$config->set($name, 'My App');
+
+$app->set(BridgeProvider::CONFIG, $config);
 ```
 
 ## Changelog
