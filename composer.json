@@ -1,8 +1,8 @@
 {
   "name": "zapheus/illuminate-bridge",
-  "description": "Laravel Service Provider bridge for Zapheus framework.",
+  "description": "Laravel Service Provider bridge for Zapheus.",
   "keywords": ["bridge", "laravel", "service provider", "zapheus"],
-  "homepage": "https://zapheus.github.io/illuminate-bridge/",
+  "homepage": "https://roug.in/zapheus",
   "license": "MIT",
   "authors":
   [
@@ -19,7 +19,7 @@
     "illuminate/container": "*",
     "illuminate/config": "*",
     "illuminate/support": "*",
-    "zapheus/zapheus": "~0.1"
+    "zapheus/zapheus": "dev-master"
   },
   "require-dev":
   {
