@@ -1,7 +1,7 @@
 {
-  "name": "zapheus/illuminate-bridge",
-  "description": "Laravel Service Provider bridge for Zapheus.",
-  "keywords": ["bridge", "laravel", "service provider", "zapheus"],
+  "name": "zapheus/laravel-bridge",
+  "description": "Laravel bridge for Zapheus.",
+  "keywords": ["bridge", "laravel", "zapheus"],
   "homepage": "https://roug.in/zapheus",
   "license": "MIT",
   "authors":
