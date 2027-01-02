@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate;
+namespace Zapheus\Bridge\Laravel;
 
 use Illuminate\Config\Repository;
 use Illuminate\Container\Container as IlluminateContainer;
@@ -42,12 +42,12 @@ class BridgeProvider implements Provider
      */
     public function register(Writable $container)
     {
-        $illuminate = $this->container($container);
+        $laravel = $this->container($container);
 
         foreach ($this->items as $item)
         {
             /** @var \Illuminate\Support\ServiceProvider */
-            $provider = new $item($illuminate);
+            $provider = new $item($laravel);
 
             $exists = method_exists($provider, 'boot');
 
@@ -56,7 +56,7 @@ class BridgeProvider implements Provider
             $exists === true && $provider->boot();
         }
 
-        $container->set(self::CONTAINER, $illuminate);
+        $container->set(self::CONTAINER, $laravel);
 
         return $container;
     }
@@ -78,7 +78,7 @@ class BridgeProvider implements Provider
             $config = $container->get(self::CONFIG);
 
             /** @var array<string, mixed> */
-            $items = $config->get('illuminate', array());
+            $items = $config->get('laravel', array());
 
             $laravel['config'] = new Repository($items);
         }

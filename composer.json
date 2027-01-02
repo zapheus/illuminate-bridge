@@ -30,14 +30,14 @@
   {
     "psr-4":
     {
-      "Zapheus\\Bridge\\Illuminate\\": "src"
+      "Zapheus\\Bridge\\Laravel\\": "src"
     }
   },
   "autoload-dev":
   {
     "psr-4":
     {
-      "Zapheus\\Bridge\\Illuminate\\": "tests"
+      "Zapheus\\Bridge\\Laravel\\": "tests"
     }
   },
   "scripts":

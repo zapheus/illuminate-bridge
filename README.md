@@ -10,10 +10,10 @@ Converts [Laravel Service Providers](https://laravel.com/docs/providers) to [Zap
 
 ## Installation
 
-Install `Illuminate Bridge` via [Composer](https://getcomposer.org/):
+Install `Laravel Bridge` via [Composer](https://getcomposer.org/):
 
 ``` bash
-$ composer require zapheus/illuminate-bridge
+$ composer require zapheus/laravel-bridge
 ```
 
 ## Basic usage
@@ -21,7 +21,7 @@ $ composer require zapheus/illuminate-bridge
 ``` php
 use Acme\Providers\AuthServiceProvider;
 use Acme\Providers\RoleServiceProvider;
-use Zapheus\Bridge\Illuminate\BridgeProvider;
+use Zapheus\Bridge\Laravel\BridgeProvider;
 use Zapheus\Container\Container;
 use Zapheus\Provider\Config;
 
@@ -43,15 +43,15 @@ $app->set(BridgeProvider::CONFIG, $config);
 $app = $provider->register($app);
 // ----------------------------------------
 
-$illuminate = $app->get(BridgeProvider::CONTAINER);
+$laravel = $app->get(BridgeProvider::CONTAINER);
 ```
 
-The `Config` instance stores any `illuminate` settings that `BridgeProvider` copies into an `Illuminate\Config\Repository` bound as `config` in the container:
+The `Config` instance stores any `laravel` settings that `BridgeProvider` copies into an `Illuminate\Config\Repository` bound as `config` in the container:
 
 ``` php
 // ...
 
-$name = 'illuminate.app.name';
+$name = 'laravel.app.name';
 
 $config = new Config;
 
@@ -72,16 +72,16 @@ See [CONTRIBUTING][link-contributing] on how to contribute to the project.
 
 The MIT License (MIT). Please see [LICENSE][link-license] for more information.
 
-[ico-build]: https://img.shields.io/github/actions/workflow/status/zapheus/illuminate-bridge/build.yml?style=flat-square
-[ico-coverage]: https://img.shields.io/codecov/c/github/zapheus/illuminate-bridge?style=flat-square
-[ico-downloads]: https://img.shields.io/packagist/dt/zapheus/illuminate-bridge.svg?style=flat-square
+[ico-build]: https://img.shields.io/github/actions/workflow/status/zapheus/laravel-bridge/build.yml?style=flat-square
+[ico-coverage]: https://img.shields.io/codecov/c/github/zapheus/laravel-bridge?style=flat-square
+[ico-downloads]: https://img.shields.io/packagist/dt/zapheus/laravel-bridge.svg?style=flat-square
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
-[ico-version]: https://img.shields.io/packagist/v/zapheus/illuminate-bridge.svg?style=flat-square
+[ico-version]: https://img.shields.io/packagist/v/zapheus/laravel-bridge.svg?style=flat-square
 
-[link-build]: https://github.com/zapheus/illuminate-bridge/actions
-[link-changelog]: https://github.com/zapheus/illuminate-bridge/blob/master/CHANGELOG.md
-[link-contributing]: https://github.com/zapheus/illuminate-bridge/blob/master/CONTRIBUTING.md
-[link-coverage]: https://app.codecov.io/gh/zapheus/illuminate-bridge
-[link-downloads]: https://packagist.org/packages/zapheus/illuminate-bridge
-[link-license]: https://github.com/zapheus/illuminate-bridge/blob/master/LICENSE.md
-[link-packagist]: https://packagist.org/packages/zapheus/illuminate-bridge
+[link-build]: https://github.com/zapheus/laravel-bridge/actions
+[link-changelog]: https://github.com/zapheus/laravel-bridge/blob/master/CHANGELOG.md
+[link-contributing]: https://github.com/zapheus/laravel-bridge/blob/master/CONTRIBUTING.md
+[link-coverage]: https://app.codecov.io/gh/zapheus/laravel-bridge
+[link-downloads]: https://packagist.org/packages/zapheus/laravel-bridge
+[link-license]: https://github.com/zapheus/laravel-bridge/blob/master/LICENSE.md
+[link-packagist]: https://packagist.org/packages/zapheus/laravel-bridge

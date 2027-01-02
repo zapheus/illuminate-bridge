@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate\Fixture\Controllers;
+namespace Zapheus\Bridge\Laravel\Fixture\Controllers;
 
 /**
  * @package Zapheus
@@ -10,14 +10,14 @@ namespace Zapheus\Bridge\Illuminate\Fixture\Controllers;
 class TestController
 {
     /**
-     * @var \Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController
+     * @var \Zapheus\Bridge\Laravel\Fixture\Controllers\FoodController
      */
     protected $food;
 
     /**
      * Initializes the controller instance.
      *
-     * @param \Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController $food
+     * @param \Zapheus\Bridge\Laravel\Fixture\Controllers\FoodController $food
      */
     public function __construct(FoodController $food)
     {

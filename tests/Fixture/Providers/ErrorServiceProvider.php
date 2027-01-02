@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate\Fixture\Providers;
+namespace Zapheus\Bridge\Laravel\Fixture\Providers;
 
 use Illuminate\Support\ServiceProvider;
 

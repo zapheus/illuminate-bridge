@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate\Fixture\Controllers;
+namespace Zapheus\Bridge\Laravel\Fixture\Controllers;
 
 /**
  * @package Zapheus

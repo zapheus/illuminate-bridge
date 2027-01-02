@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate;
+namespace Zapheus\Bridge\Laravel;
 
 use LegacyPHPUnit\TestCase as Legacy;
 

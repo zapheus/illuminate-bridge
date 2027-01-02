@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate;
+namespace Zapheus\Bridge\Laravel;
 
 use Zapheus\Container\Container;
 use Zapheus\Provider\Config;
@@ -38,7 +38,7 @@ class BladeRendererTest extends Testcase
      */
     protected function config()
     {
-        $path = __DIR__ . '/Fixture/Illuminate';
+        $path = __DIR__ . '/Fixture/Laravel';
 
         $config = new Config;
 
@@ -46,9 +46,9 @@ class BladeRendererTest extends Testcase
 
         $view = require $path . '/View.php';
 
-        $config->set('illuminate.filesystems', $filesystems);
+        $config->set('laravel.filesystems', $filesystems);
 
-        return $config->set('illuminate.view', $view);
+        return $config->set('laravel.view', $view);
     }
 
     /**

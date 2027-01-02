@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate\Fixture\Providers;
+namespace Zapheus\Bridge\Laravel\Fixture\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
@@ -18,7 +18,7 @@ class TestServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $test = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\TestController';
+        $test = 'Zapheus\Bridge\Laravel\Fixture\Controllers\TestController';
 
         $this->app->bind('test', $test);
     }

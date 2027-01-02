@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate\Fixture\Providers;
+namespace Zapheus\Bridge\Laravel\Fixture\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
@@ -18,7 +18,7 @@ class FoodServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $food = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController';
+        $food = 'Zapheus\Bridge\Laravel\Fixture\Controllers\FoodController';
 
         $this->app->bind('food', $food);
     }

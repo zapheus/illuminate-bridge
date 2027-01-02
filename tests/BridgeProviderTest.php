@@ -1,6 +1,6 @@
 <?php
 
-namespace Zapheus\Bridge\Illuminate;
+namespace Zapheus\Bridge\Laravel;
 
 use Zapheus\Container\Container;
 use Zapheus\Provider\Config;
@@ -12,15 +12,15 @@ use Zapheus\Provider\Config;
  */
 class BridgeProviderTest extends Testcase
 {
-    const ERROR_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\ErrorServiceProvider';
+    const ERROR_PROVIDER = 'Zapheus\Bridge\Laravel\Fixture\Providers\ErrorServiceProvider';
 
-    const FOOD_CONTROLLER = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\FoodController';
+    const FOOD_CONTROLLER = 'Zapheus\Bridge\Laravel\Fixture\Controllers\FoodController';
 
-    const FOOD_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\FoodServiceProvider';
+    const FOOD_PROVIDER = 'Zapheus\Bridge\Laravel\Fixture\Providers\FoodServiceProvider';
 
-    const TEST_CONTROLLER = 'Zapheus\Bridge\Illuminate\Fixture\Controllers\TestController';
+    const TEST_CONTROLLER = 'Zapheus\Bridge\Laravel\Fixture\Controllers\TestController';
 
-    const TEST_PROVIDER = 'Zapheus\Bridge\Illuminate\Fixture\Providers\TestServiceProvider';
+    const TEST_PROVIDER = 'Zapheus\Bridge\Laravel\Fixture\Providers\TestServiceProvider';
 
     /**
      * @var \Zapheus\Contract\Container\Writable
